@@ -153,3 +153,26 @@ body{text-shadow:var(--tsh)}
 .bgv.on{opacity:1}
 .bg.has-video{animation:none}
 @media (prefers-reduced-motion:reduce){.bgv{display:none}}
+
+/* compact clock + weather so more of the background shows */
+.top{height:15rem;max-width:86rem;gap:1.6rem}
+.clock{padding:1.1rem 1.8rem}
+.weather{padding:1.1rem 1.5rem}
+.clock .tag,.weather .tag{font-size:1.3rem;gap:.6rem;letter-spacing:.1em}
+.clock .dot,.weather .dot{width:.7rem;height:.7rem}
+.time{font-size:6.5rem;margin-top:.5rem}
+.ampm{font-size:2rem;margin-left:1rem}
+.date{font-size:1.9rem;margin-top:.6rem}
+.sep{margin:0 1rem}
+.wx-now{gap:1.6rem}
+.wx-icon{width:4.8rem;height:4.8rem}
+.wx-temp{font-size:4.2rem}
+.deg{font-size:1.8rem}
+.wx-cond{font-size:1.5rem}
+.wx-hl{font-size:1.3rem}
+.wx-extra{margin-left:1.2rem}
+.wx-days{gap:.9rem}
+.wxd{gap:.5rem;padding:.4rem .65rem;border-radius:1rem}
+.wxd-ico{width:2.2rem;height:2.2rem}
+.wxd-n{font-size:1.2rem}
+.wxd-t{font-size:1.25rem}

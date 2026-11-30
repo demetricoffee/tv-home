@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEON HOME</title>
 <meta name="theme-color" content="#05060d">
-<link rel="stylesheet" href="style-glass.css?v=5">
+<link rel="stylesheet" href="style-glass.css?v=6">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <script>
 (function(){
 var B=["a","b","c","d"],
-    VID={c:{mp4:"bgs/bg-c.mp4?v=5",webm:"bgs/bg-c.webm?v=5"}},   /* add more as videos are made */
+    VID={a:{mp4:"bgs/bg-a.mp4?v=6",webm:"bgs/bg-a.webm?v=6"},b:{mp4:"bgs/bg-b.mp4?v=6",webm:"bgs/bg-b.webm?v=6"},c:{mp4:"bgs/bg-c.mp4?v=6",webm:"bgs/bg-c.webm?v=6"},d:{mp4:"bgs/bg-d.mp4?v=6",webm:"bgs/bg-d.webm?v=6"}},
     el=document.querySelector(".bg"),cur="",vid=null;
 var m=/[?&]bg=([a-d])(?:&|$)/i.exec(location.search),force=m?m[1].toLowerCase():"";
 function today(){var n=new Date(),d=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,0,1))/864e5);
@@ -24,7 +24,7 @@ function addVideo(k){
   var x=document.createElement("video");
   x.className="bgv";x.muted=true;x.defaultMuted=true;x.loop=true;x.autoplay=true;x.playsInline=true;
   x.setAttribute("muted","");x.setAttribute("playsinline","");x.setAttribute("webkit-playsinline","");
-  x.setAttribute("aria-hidden","true");x.preload="auto";x.poster="bgs/bg-"+k+".jpg?v=4";
+  x.setAttribute("aria-hidden","true");x.preload="auto";x.poster="bgs/bg-"+k+".jpg?v=6";
   [["mp4","video/mp4"],["webm","video/webm"]].forEach(function(t){if(v[t[0]]){var s=document.createElement("source");
     s.src=v[t[0]];s.type=t[1];x.appendChild(s);}});
   x.addEventListener("playing",function(){if(vid===x){x.className="bgv on";el.className="bg has-video";}});
@@ -33,7 +33,7 @@ function addVideo(k){
   var p=x.play&&x.play();if(p&&p.catch)p.catch(function(){if(vid===x)dropVideo();});  /* autoplay blocked: keep jpg */
 }
 function set(){var k=force||today();
-  if(k!==cur){cur=k;el.style.backgroundImage="url(bgs/bg-"+k+".jpg?v=4)";dropVideo();addVideo(k);}}
+  if(k!==cur){cur=k;el.style.backgroundImage="url(bgs/bg-"+k+".jpg?v=6)";dropVideo();addVideo(k);}}
 set();setInterval(set,600000);
 })();
 </script>
@@ -106,6 +106,6 @@ set();setInterval(set,600000);
 
   <footer class="foot"><span>◄ ▲ ▼ ► NAVIGATE</span><span>OK / ENTER  OPEN</span><span id="upd">WX SYNC --:--</span></footer>
 </main>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
