@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON HOME</title>
+<meta name="theme-color" content="#05060d">
+<link rel="preload" as="image" href="bg.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<main class="safe">
+  <header class="top">
+    <section class="clock glass">
+      <div class="tag"><span class="dot"></span>OCEANSIDE // LOCAL TIME</div>
+      <div class="time"><span id="hm">--:--</span><span id="ampm" class="ampm">--</span></div>
+      <div class="date"><span id="day">-------</span><span class="sep">/</span><span id="date">--- --, ----</span></div>
+    </section>
+
+    <section class="weather glass" id="weather">
+      <div class="tag"><span class="dot m"></span>WEATHER // OCEANSIDE, CA</div>
+      <div class="wx-now">
+        <div class="wx-icon" id="wxIcon"></div>
+        <div class="wx-main">
+          <div class="wx-temp"><span id="wxTemp">--</span><span class="deg">°F</span></div>
+          <div class="wx-cond" id="wxCond">Loading…</div>
+          <div class="wx-hl">H <b id="wxHi">--</b>° &nbsp; L <b id="wxLo">--</b>°<span class="wx-extra" id="wxExtra"></span></div>
+        </div>
+      </div>
+      <div class="wx-days" id="wxDays"></div>
+    </section>
+  </header>
+
+  <nav class="apps" aria-label="Apps">
+    <div class="row-label">// FAVORITES</div>
+    <div class="hero-row">
+      <a class="tile hero yt" href="https://www.youtube.com/tv" data-nav>
+        <div class="logo">
+          <svg viewBox="0 0 68 48" class="yt-mark"><path fill="#FF0033" d="M66.5 7.5a8.6 8.6 0 0 0-6-6C55.2 0 34 0 34 0S12.8 0 7.5 1.4a8.6 8.6 0 0 0-6 6C0 12.8 0 24 0 24s0 11.2 1.5 16.5a8.6 8.6 0 0 0 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.5a8.6 8.6 0 0 0 6-6C68 35.2 68 24 68 24s0-11.2-1.5-16.5z"/><path fill="#fff" d="M27 34.3 45 24 27 13.7z"/></svg>
+          <span class="wm">YouTube</span>
+        </div>
+        <div class="sub">Home · Subscriptions</div>
+      </a>
+      <a class="tile hero pv" href="https://www.primevideo.com/" data-nav>
+        <div class="logo"><span class="wm pv-wm">prime video</span></div>
+        <svg viewBox="0 0 200 30" class="pv-smile"><path d="M8 6 Q100 34 186 8" fill="none" stroke="#1A98FF" stroke-width="5" stroke-linecap="round"/><path d="M174 2 L190 7 L180 19" fill="none" stroke="#1A98FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="sub">Amazon Prime Video</div>
+      </a>
+      <a class="tile hero nf" href="https://www.netflix.com/browse" data-nav>
+        <div class="logo"><span class="wm nf-wm">NETFLIX</span></div>
+        <div class="sub">Continue Watching</div>
+      </a>
+    </div>
+
+    <div class="row-label">// MORE APPS</div>
+    <div class="mini-row">
+      <a class="tile mini ytv" href="https://tv.youtube.com/" data-nav>
+        <svg viewBox="0 0 68 48" class="mini-ico"><path fill="#FF0033" d="M66.5 7.5a8.6 8.6 0 0 0-6-6C55.2 0 34 0 34 0S12.8 0 7.5 1.4a8.6 8.6 0 0 0-6 6C0 12.8 0 24 0 24s0 11.2 1.5 16.5a8.6 8.6 0 0 0 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.5a8.6 8.6 0 0 0 6-6C68 35.2 68 24 68 24s0-11.2-1.5-16.5z"/><path fill="#fff" d="M27 34.3 45 24 27 13.7z"/></svg>
+        <span>YouTube TV</span></a>
+      <a class="tile mini tw" href="https://www.twitch.tv/" data-nav>
+        <svg viewBox="0 0 24 28" class="mini-ico"><path fill="#9146FF" d="M2 0 0 5v19h6v4h3l4-4h5l6-6V0H2zm20 17-4 4h-6l-3.5 3.5V21H4V2h18v15z"/><path fill="#9146FF" d="M17 7h2v7h-2zM11.5 7h2v7h-2z"/></svg>
+        <span>Twitch</span></a>
+      <a class="tile mini dp" href="https://www.disneyplus.com/" data-nav>
+        <span class="mini-wm dp-wm">Disney+</span><span>Disney+</span></a>
+      <a class="tile mini mx" href="https://play.max.com/" data-nav>
+        <span class="mini-wm mx-wm">max</span><span>Max</span></a>
+      <a class="tile mini hu" href="https://www.hulu.com/" data-nav>
+        <span class="mini-wm hu-wm">hulu</span><span>Hulu</span></a>
+      <a class="tile mini sp" href="https://open.spotify.com/" data-nav>
+        <svg viewBox="0 0 24 24" class="mini-ico"><circle cx="12" cy="12" r="12" fill="#1ED760"/><path d="M6.5 9.3c3.8-1.1 8-.8 11.2 1M7 12.6c3.1-.9 6.6-.6 9.3.9M7.6 15.7c2.5-.7 5.1-.5 7.3.7" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <span>Spotify</span></a>
+    </div>
+  </nav>
+
+  <footer class="foot"><span>◄ ▲ ▼ ► NAVIGATE</span><span>OK / ENTER  OPEN</span><span id="upd">WX SYNC --:--</span></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
