@@ -5,15 +5,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEON HOME</title>
 <meta name="theme-color" content="#05060d">
-<link rel="stylesheet" href="style-glass.css?v=4">
+<link rel="stylesheet" href="style-glass.css?v=5">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <script>
-(function(){var B=["a","b","c","d"],el=document.querySelector(".bg"),cur="";
-function set(){var n=new Date(),d=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,0,1))/864e5),k=B[((d%B.length)+B.length)%B.length];
-if(k!==cur){cur=k;el.style.backgroundImage="url(bgs/bg-"+k+".jpg?v=4)";}}
-set();setInterval(set,600000);})();
+(function(){
+var B=["a","b","c","d"],
+    VID={c:{mp4:"bgs/bg-c.mp4?v=5",webm:"bgs/bg-c.webm?v=5"}},   /* add more as videos are made */
+    el=document.querySelector(".bg"),cur="",vid=null;
+var m=/[?&]bg=([a-d])(?:&|$)/i.exec(location.search),force=m?m[1].toLowerCase():"";
+function today(){var n=new Date(),d=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,0,1))/864e5);
+  return B[((d%B.length)+B.length)%B.length];}
+function dropVideo(){if(vid){try{vid.pause();vid.removeAttribute("src");vid.load();}catch(e){}
+  if(vid.parentNode)vid.parentNode.removeChild(vid);vid=null;}el.className="bg";}
+function addVideo(k){
+  var v=VID[k];if(!v)return;
+  var x=document.createElement("video");
+  x.className="bgv";x.muted=true;x.defaultMuted=true;x.loop=true;x.autoplay=true;x.playsInline=true;
+  x.setAttribute("muted","");x.setAttribute("playsinline","");x.setAttribute("webkit-playsinline","");
+  x.setAttribute("aria-hidden","true");x.preload="auto";x.poster="bgs/bg-"+k+".jpg?v=4";
+  [["mp4","video/mp4"],["webm","video/webm"]].forEach(function(t){if(v[t[0]]){var s=document.createElement("source");
+    s.src=v[t[0]];s.type=t[1];x.appendChild(s);}});
+  x.addEventListener("playing",function(){if(vid===x){x.className="bgv on";el.className="bg has-video";}});
+  x.addEventListener("error",function(){if(vid===x)dropVideo();},true);   /* source errors bubble in capture */
+  el.parentNode.insertBefore(x,el.nextSibling);vid=x;
+  var p=x.play&&x.play();if(p&&p.catch)p.catch(function(){if(vid===x)dropVideo();});  /* autoplay blocked: keep jpg */
+}
+function set(){var k=force||today();
+  if(k!==cur){cur=k;el.style.backgroundImage="url(bgs/bg-"+k+".jpg?v=4)";dropVideo();addVideo(k);}}
+set();setInterval(set,600000);
+})();
 </script>
 <canvas id="rain" aria-hidden="true"></canvas>
 <div class="vignette" aria-hidden="true"></div>
